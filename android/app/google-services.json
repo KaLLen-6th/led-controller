@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "1026394224920",
+    "firebase_url": "https://nyobaled-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "nyobaled",
+    "storage_bucket": "nyobaled.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1026394224920:android:56102832eee2d29290466d",
+        "android_client_info": {
+          "package_name": "com.example.ledscreen"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEXRPwQuxnM5mNOex0qSBy6WDpJg-23Jo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
