@@ -1,25 +1,48 @@
 import 'package:flutter/material.dart';
-import 'package:ledscreen/providers/app_providers.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
+import 'package:ledscreen/providers/app_providers.dart';
 
-class WeatherControlCard extends StatelessWidget {
-  final AnimationController controller;
+class LottieControlCard extends StatefulWidget {
+  const LottieControlCard({super.key});
 
-  const WeatherControlCard({super.key, required this.controller});
+  @override
+  State<LottieControlCard> createState() => _LottieControlCardState();
+}
+
+class _LottieControlCardState extends State<LottieControlCard>
+    with SingleTickerProviderStateMixin {
+
+  late AnimationController _weatherController;
+
+  @override
+  void initState() {
+    super.initState();
+    _weatherController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1200),
+    );
+  }
+
+  @override
+  void dispose() {
+    _weatherController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Consumer<AppProvider>(
       builder: (context, appProvider, child) {
+
+        // 🔁 SYNC LOTTIE WITH PROVIDER
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          controller.animateTo(
+          _weatherController.animateTo(
             appProvider.animationTarget,
-            duration: const Duration(
-                milliseconds: 500),
             curve: Curves.easeInOut,
           );
         });
+
         return Container(
           height: 270,
           margin: const EdgeInsets.all(16),
@@ -29,15 +52,12 @@ class WeatherControlCard extends StatelessWidget {
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(20),
-            child: Opacity(
-              opacity: appProvider.isLampOn ? 1.0 : 1.0,
-              child: Transform.scale(
-                scale: 1.2,
-                child: Lottie.asset(
-                  'assets/day_night.json',
-                  controller: controller,
-                  fit: BoxFit.cover,
-                ),
+            child: Transform.scale(
+              scale: 1.2,
+              child: Lottie.asset(
+                'assets/day_night.json',
+                controller: _weatherController,
+                fit: BoxFit.cover,
               ),
             ),
           ),

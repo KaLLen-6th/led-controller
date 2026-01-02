@@ -17,36 +17,55 @@ class AppProvider extends ChangeNotifier {
   // ================= LOTTIE LAMP FRAME =================
   static const double lampOffFrame = 0.25;
   static const double lampOnFrame = 0.75;
-  double lampAnimationTarget = lampOnFrame;
+  double lampAnimationTarget = lampOffFrame;
 
-  // ================= MANUAL SWITCH =================
-  void setLamp(bool value) {
-    if (isAutoMode) return;
+  // ================= FIREBASE LISTENER =================
+  void initFirebaseListener() {
+    // LISTEN STATUS LED
+    database.child('DataLed').onValue.listen((event) {
+      final value = event.snapshot.value == true;
+      isLampOn = value;
+      _syncAnimation();
+      _syncLampAnimation();
+      notifyListeners();
+    });
 
-    isLampOn = value;
-    _syncAnimation();
-    _syncLampAnimation();
-
-    notifyListeners();
-    database.child('DataLed').set(value);
+    // LISTEN MODE AUTO
+    database.child('DataLed_AUTO').onValue.listen((event) {
+      isAutoMode = event.snapshot.value == true;
+      notifyListeners();
+    });
   }
 
-  // ================= FROM FIREBASE (AUTO) =================
-  void setLampFromFirebase(bool value) {
+  // ================= MANUAL SWITCH =================
+  Future<void> setLamp(bool value) async {
+    if (isAutoMode) return; // LOCK saat auto aktif
+
     isLampOn = value;
     _syncAnimation();
     _syncLampAnimation();
     notifyListeners();
+
+    await database.child('DataLed').set(value);
+  }
+
+  // ================= AUTO MODE =================
+  Future<void> setAutoMode(bool value) async {
+    isAutoMode = value;
+    notifyListeners();
+
+    await database.child('DataLed_AUTO').set(value);
   }
 
   // ================= HELPER =================
   void _syncAnimation() {
-    // ON = NIGHT, OFF = DAY
+    // LED ON → DAY
     animationTarget = isLampOn ? dayFrame : nightFrame;
   }
 
   void _syncLampAnimation() {
-    lampAnimationTarget = isLampOn ? lampOffFrame : lampOnFrame;
+    // BOHLAM DIAM DI FRAME
+    lampAnimationTarget = isLampOn ? lampOnFrame : lampOffFrame;
   }
 
   // ================= THEME =================
