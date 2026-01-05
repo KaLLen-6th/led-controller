@@ -17,7 +17,7 @@ class AppProvider extends ChangeNotifier {
   // ================= LOTTIE LAMP FRAME =================
   static const double lampOffFrame = 0.25;
   static const double lampOnFrame = 0.75;
-  double lampAnimationTarget = lampOffFrame;
+  double lampAnimationTarget = lampOnFrame;
 
   // ================= FIREBASE LISTENER =================
   void initFirebaseListener() {
@@ -65,7 +65,7 @@ class AppProvider extends ChangeNotifier {
 
   void _syncLampAnimation() {
     // BOHLAM DIAM DI FRAME
-    lampAnimationTarget = isLampOn ? lampOnFrame : lampOffFrame;
+    lampAnimationTarget = isLampOn ? lampOffFrame : lampOnFrame;
   }
 
   // ================= THEME =================

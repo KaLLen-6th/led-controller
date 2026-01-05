@@ -6,6 +6,10 @@ import 'package:provider/provider.dart';
 import 'package:ledscreen/providers/app_providers.dart';
 import 'package:ledscreen/color/color_theme.dart';
 
+double lampScale(bool isOn) {
+  return isOn ? 1.1 : 0.9;
+}
+
 class SwitchControllerCard extends StatefulWidget {
   const SwitchControllerCard({super.key});
 
@@ -24,7 +28,7 @@ late AnimationController _bulbController;
     _bulbController = AnimationController(
         vsync: this,
         duration: const Duration(
-          milliseconds: 800
+          milliseconds: 500
         ),
     );
   }
@@ -42,9 +46,6 @@ late AnimationController _bulbController;
         WidgetsBinding.instance.addPostFrameCallback((_){
           _bulbController.animateTo(
             appProvider.lampAnimationTarget,
-            duration: const Duration(
-              milliseconds: 500
-            ),
             curve: Curves.easeInOut
           );
         });
@@ -167,10 +168,13 @@ late AnimationController _bulbController;
                     ),
                     Expanded(
                         flex: 2,
-                        child: Lottie.asset(
-                            'assets/light_bulb.json',
-                            controller: _bulbController,
-                            fit: BoxFit.contain
+                        child: Transform.scale(
+                          scale: lampScale(appProvider.isLampOn),
+                          child: Lottie.asset(
+                              'assets/light_bulb.json',
+                              controller: _bulbController,
+                              fit: BoxFit.contain
+                          ),
                         ))
                   ],
                 ),

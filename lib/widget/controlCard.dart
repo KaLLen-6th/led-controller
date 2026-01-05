@@ -13,20 +13,22 @@ class LottieControlCard extends StatefulWidget {
 class _LottieControlCardState extends State<LottieControlCard>
     with SingleTickerProviderStateMixin {
 
-  late AnimationController _weatherController;
+  late AnimationController _lottieController;
 
   @override
   void initState() {
     super.initState();
-    _weatherController = AnimationController(
+    _lottieController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1200),
+      duration: const Duration(
+          milliseconds: 1200
+      ),
     );
   }
 
   @override
   void dispose() {
-    _weatherController.dispose();
+    _lottieController.dispose();
     super.dispose();
   }
 
@@ -37,7 +39,7 @@ class _LottieControlCardState extends State<LottieControlCard>
 
         // 🔁 SYNC LOTTIE WITH PROVIDER
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          _weatherController.animateTo(
+          _lottieController.animateTo(
             appProvider.animationTarget,
             curve: Curves.easeInOut,
           );
@@ -56,7 +58,7 @@ class _LottieControlCardState extends State<LottieControlCard>
               scale: 1.2,
               child: Lottie.asset(
                 'assets/day_night.json',
-                controller: _weatherController,
+                controller: _lottieController,
                 fit: BoxFit.cover,
               ),
             ),
